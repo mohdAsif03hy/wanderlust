@@ -1,0 +1,218 @@
+<style>
+  /* 🌈 Base Navbar Styling */
+  .navbar {
+    font-family: "Poppins", sans-serif;
+    z-index: 1000;
+  }
+
+  /* 🧭 Brand Logo */
+  .navbar-brand {
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-brand i {
+    color: #fe424d;
+  }
+
+  /* 🔍 Search Bar */
+  .search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .search-input {
+    border-radius: 30px;
+    padding: 0.6rem 3.2rem 0.6rem 1rem;
+    font-size: 0.9rem;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease;
+    min-width: 240px;
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: #fe424d;
+    box-shadow: 0 0 8px rgba(254, 66, 77, 0.3);
+  }
+
+  .search-btn {
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0.55rem 1.3rem;
+    border: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .search-btn i {
+    margin-right: 0.4rem;
+  }
+
+  .search-btn:hover {
+    background-color: #e73b45;
+    box-shadow: 0 0 10px rgba(254, 66, 77, 0.4);
+    transform: translateY(-1px);
+  }
+
+  /* 🧭 Navbar Links */
+  .nav-link {
+    color: #333 !important;
+    font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: #fe424d !important;
+  }
+
+  .hover-nav::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: 0;
+    background-color: #fe424d;
+    transition: width 0.3s ease;
+  }
+
+  .hover-nav:hover::after {
+    width: 100%;
+  }
+
+  /* 🎨 Buttons (Login, Signup, Logout) */
+  .btn-custom {
+    border-radius: 30px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+
+  .btn-custom:hover {
+    transform: translateY(-2px);
+  }
+
+  /* 📱 Responsive Adjustments */
+  @media (max-width: 992px) {
+    .search-container {
+      flex-direction: column;
+      width: 100%;
+      align-items: stretch;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      margin-bottom: 0;
+      font-size: 0.95rem;
+    }
+
+    .search-btn {
+      width: 100%;
+      text-align: center;
+      padding: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .navbar-nav {
+      margin-top: 1rem;
+      text-align: center;
+    }
+
+    .btn-custom {
+      width: 100%;
+      text-align: center;
+    }
+
+    .d-flex.gap-2 {
+      flex-direction: column;
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .navbar-brand span {
+      font-size: 1.1rem;
+    }
+
+    .search-btn {
+      padding: 0.6rem;
+    }
+
+    .search-input {
+      font-size: 0.9rem;
+    }
+  }
+</style>
+
+<!-- 🌍 Wanderlust Navbar -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm border-bottom sticky-top py-2">
+  <div class="container-fluid px-3 px-md-5">
+    <!-- 🧭 Brand -->
+    <a class="navbar-brand fw-bold text-primary" href="/listings">
+      <i class="fa-solid fa-compass me-2 fs-4"></i>
+      <span>Wanderlust</span>
+    </a>
+
+    <!-- 📱 Toggle Button -->
+    <button
+      class="navbar-toggler border-0"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNavAltMarkup"
+      aria-controls="navbarNavAltMarkup"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- 🌐 Navbar Items -->
+    <div class="collapse navbar-collapse justify-content-between" id="navbarNavAltMarkup">
+      <!-- Left Links -->
+      <div class="navbar-nav align-items-center">
+        <a class="nav-link hover-nav px-3" href="/listings">Explore</a>
+        <a class="nav-link hover-nav px-3" href="/listings/new">Add Listing</a>
+      </div>
+
+      <!-- 🔍 Search -->
+      <form class="d-flex align-items-center search-container my-2 my-lg-0" role="search">
+        <input
+          class="form-control search-input"
+          type="search"
+          placeholder="Search destination..."
+          aria-label="Search"
+        />
+        <button class="btn search-btn d-flex align-items-center justify-content-center" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+      </form>
+
+      <!-- 👤 Auth Buttons -->
+      <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+        <% if (!currUser) { %>
+          <a href="/login" class="btn btn-outline-primary btn-custom px-3 py-1 shadow-sm">
+            <i class="fa-solid fa-right-to-bracket me-1"></i> Login
+          </a>
+          <a href="/signup" class="btn btn-outline-primary btn-custom px-3 py-1 shadow-sm">
+            <i class="fa-solid fa-user-plus me-1"></i> Signup
+          </a>
+        <% } %>
+
+        <% if (currUser) { %>
+          <a href="/logout" class="btn btn-outline-danger btn-custom px-3 py-1 shadow-sm">
+            <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+          </a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>

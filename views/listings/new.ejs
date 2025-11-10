@@ -1,0 +1,181 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  /* 🌍 Page Background */
+  body {
+    background: linear-gradient(to right, #fff, #f7f7f7);
+    font-family: "Poppins", sans-serif;
+  }
+
+  /* 🏠 Add Listing Card */
+  .add-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    padding: 1rem;
+  }
+
+  .add-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 600px;
+    transition: all 0.3s ease;
+  }
+
+  .add-card:hover {
+    transform: translateY(-4px);
+  }
+
+  /* ✨ Header */
+  .add-title {
+    font-weight: 700;
+    color: #222;
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .add-subtitle {
+    color: #777;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  /* 📝 Form Controls */
+  .form-control {
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    padding: 0.8rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: #fe424d;
+    box-shadow: 0 0 8px rgba(254, 66, 77, 0.2);
+  }
+
+  label {
+    font-weight: 600;
+    color: #333;
+  }
+
+  /* 🔘 Button */
+  .btn-add {
+    background-color: #fe424d;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    width: 100%;
+    padding: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    transition: 0.3s ease;
+  }
+
+  .btn-add:hover {
+    background-color: #e83c48;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(254, 66, 77, 0.3);
+  }
+
+  /* 📱 Responsive */
+  @media (max-width: 576px) {
+    .add-card {
+      padding: 2rem 1.5rem;
+    }
+    .add-title {
+      font-size: 1.4rem;
+    }
+  }
+</style>
+
+<div class="add-wrapper">
+  <div class="add-card">
+    <h2 class="add-title">Create a New Listing</h2>
+    <p class="add-subtitle">Add details to showcase your amazing destination</p>
+
+    <form
+      action="/listings"
+      method="POST"
+      enctype="multipart/form-data"
+      novalidate
+      class="needs-validation text-start"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          name="listing[title]"
+          placeholder="Add a catchy title"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          name="listing[description]"
+          placeholder="Enter description"
+          class="form-control"
+          rows="3"
+          style="resize: none"
+          required
+        ></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload Listing Image</label>
+        <input
+          type="file"
+          name="listing[image]"
+          required
+          class="form-control"
+        />
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input
+            name="listing[price]"
+            placeholder="1200"
+            type="number"
+            class="form-control"
+            required
+          />
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">Country</label>
+          <input
+            type="text"
+            name="listing[country]"
+            placeholder="India"
+            class="form-control"
+            required
+          />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="location" class="form-label">Location</label>
+        <input
+          type="text"
+          name="listing[location]"
+          placeholder="Hyderabad"
+          class="form-control"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-add">Add Listing</button>
+    </form>
+  </div>
+</div>

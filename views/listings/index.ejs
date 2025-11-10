@@ -1,0 +1,112 @@
+<% layout("/layouts/boilerplate.ejs") %>
+
+<body class="bg-light">
+  <div class="container py-5">
+    <!-- 🏡 Title Section -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold" style="color: #4f46e5;">Explore All Listings</h2>
+      <p class="text-muted mb-0">
+        Handpicked stays and experiences — designed for comfort and creativity.
+      </p>
+    </div>
+
+    <!-- 💎 Listings Grid -->
+    <div id="div" class="row row-cols-lg-4 row-cols-md-2 row-cols-sm-1 g-4">
+      <% for (let listing of allListings) { %>
+      <div class="col">
+        <a
+          href="/listings/<%= listing._id %>"
+          class="text-decoration-none text-dark listing-link"
+        >
+          <div class="card border border-1 border-light shadow-sm rounded-4 overflow-hidden listing-card h-100">
+            <div class="position-relative">
+              <img
+                src="<%= listing.image.url %>"
+                alt="Listing_image"
+                class="card-img-top"
+                style="height: 18rem; object-fit: cover;"
+              />
+            </div>
+
+            <div class="card-body p-3">
+              <h5 class="card-title fw-semibold mb-1 text-dark text-truncate">
+                <%= listing.title %>
+              </h5>
+              <p class="card-text text-muted mb-2" style="font-size: 0.9rem;">
+                <i class="bi bi-geo-alt-fill text-primary"></i>
+                <%= listing.location || 'Unknown Location' %>
+              </p>
+
+              <p class="fw-semibold mb-0" style="color: #111827;">
+                ₹<%= listing.price %>
+                <small class="text-muted"> / night</small>
+              </p>
+
+              <p class="text-secondary small mt-1 mb-0">
+                +18% GST
+              </p>
+            </div>
+          </div>
+        </a>
+      </div>
+      <% } %>
+    </div>
+  </div>
+
+  <!-- ✨ Custom Styling -->
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f9fafb;
+      color: #1f2937;
+    }
+
+    .listing-card {
+      transition: all 0.3s ease;
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb !important;
+    }
+
+    .listing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.15);
+      border-color: #c7d2fe !important;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+    }
+
+    .text-primary {
+      color: #4f46e5 !important;
+    }
+
+    .text-muted {
+      color: #6b7280 !important;
+    }
+
+    a.listing-link:hover .card-title {
+      color: #4f46e5;
+    }
+
+    /* Smooth hover glow */
+    .listing-card img {
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .listing-card:hover img {
+      transform: scale(1.04);
+      filter: brightness(1.05);
+    }
+
+    /* Button consistency if added later */
+    .btn-dark {
+      background-color: #4f46e5;
+      border: none;
+    }
+
+    .btn-dark:hover {
+      background-color: #4338ca;
+    }
+  </style>
+</body>

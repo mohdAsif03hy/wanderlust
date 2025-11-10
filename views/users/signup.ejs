@@ -1,0 +1,165 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  /* 🌍 Page Background */
+  body {
+    background: linear-gradient(to right, #fff, #f7f7f7);
+    font-family: "Poppins", sans-serif;
+  }
+
+  /* 🌟 Signup Card */
+  .signup-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+    padding: 1rem;
+  }
+
+  .signup-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .signup-card:hover {
+    transform: translateY(-4px);
+  }
+
+  /* 🧭 Logo + Title */
+  .signup-icon {
+    font-size: 2.5rem;
+    color: #fe424d;
+    margin-bottom: 1rem;
+  }
+
+  .signup-title {
+    font-weight: 700;
+    color: #222;
+    font-size: 1.6rem;
+  }
+
+  .signup-subtitle {
+    color: #777;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  /* 📝 Input Fields */
+  .form-control {
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    padding: 0.8rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: #fe424d;
+    box-shadow: 0 0 8px rgba(254, 66, 77, 0.2);
+  }
+
+  /* 🔘 Signup Button */
+  .btn-signup {
+    background-color: #fe424d;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    width: 100%;
+    padding: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    transition: 0.3s ease;
+  }
+
+  .btn-signup:hover {
+    background-color: #e83c48;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(254, 66, 77, 0.3);
+  }
+
+  /* 📱 Footer Links */
+  .signup-footer {
+    margin-top: 1rem;
+    color: #555;
+    font-size: 0.9rem;
+  }
+
+  .signup-footer a {
+    color: #fe424d;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .signup-footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* 📱 Responsive Adjustments */
+  @media (max-width: 576px) {
+    .signup-card {
+      padding: 2rem 1.5rem;
+    }
+    .signup-title {
+      font-size: 1.4rem;
+    }
+  }
+</style>
+
+<div class="signup-wrapper">
+  <div class="signup-card">
+    <i class="fa-solid fa-compass signup-icon"></i>
+    <h2 class="signup-title">Create Your Account</h2>
+    <p class="signup-subtitle">Join Wanderlust and start your adventure</p>
+
+    <form action="/signup" method="POST" class="needs-validation" novalidate>
+      <div class="mb-3 text-start">
+        <label for="username" class="form-label">Username</label>
+        <input
+          type="text"
+          name="username"
+          id="username"
+          class="form-control"
+          placeholder="Enter your username"
+          required
+        />
+      </div>
+
+      <div class="mb-3 text-start">
+        <label for="email" class="form-label">Email</label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          class="form-control"
+          placeholder="Enter your email"
+          required
+        />
+      </div>
+
+      <div class="mb-3 text-start">
+        <label for="password" class="form-label">Password</label>
+        <input
+          type="password"
+          name="password"
+          id="password"
+          class="form-control"
+          placeholder="Create a strong password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-signup">Sign Up</button>
+    </form>
+
+    <div class="signup-footer">
+      Already have an account?
+      <a href="/login">Login</a>
+    </div>
+  </div>
+</div>

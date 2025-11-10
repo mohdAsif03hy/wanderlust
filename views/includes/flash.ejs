@@ -1,0 +1,89 @@
+<style>
+  /* ===== Custom Alerts (Matching Theme) ===== */
+.custom-alert {
+  position: relative;
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+.success-alert {
+  background-color: transparent;
+  color:black;
+}
+
+.error-alert {
+  /* background-color: #222222; */
+  color:black;
+}
+
+.custom-alert .btn-close {
+  filter: brightness(0) invert(1);
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.custom-alert .btn-close:hover {
+  opacity: 1;
+}
+
+/* Fade-in and fade-out animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-out {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+</style>
+
+
+<% if (success && success.length) { %>
+<div 
+  class="custom-alert success-alert col-lg-6 col-md-8 col-10 offset-lg-3 offset-md-2 mx-auto"
+  role="alert"
+>
+  <i class="fa-solid fa-circle-check me-2"></i> <%= success %>
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<% } %>
+
+<% if (error && error.length) { %>
+<div 
+  class="custom-alert error-alert col-lg-6 col-md-8 col-10 offset-lg-3 offset-md-2 mx-auto"
+  role="alert"
+>
+  <i class="fa-solid fa-triangle-exclamation me-2"></i> <%= error %>
+  <button
+    type="button"
+    class="btn-close"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<% } %>
+
+<script>
+  // Auto remove alert after 3 seconds with fade-out
+  setTimeout(() => {
+    const alerts = document.querySelectorAll('.custom-alert');
+    alerts.forEach(alert => {
+      alert.classList.add('fade-out');
+      setTimeout(() => alert.remove(), 800); // remove after fade-out
+    });
+  }, 3000);
+</script>

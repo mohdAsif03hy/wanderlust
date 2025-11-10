@@ -1,0 +1,153 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+  /* 🌍 Page Background */
+  body {
+    background: linear-gradient(to right, #fff, #f7f7f7);
+    font-family: "Poppins", sans-serif;
+  }
+
+  /* 🌟 Login Card */
+  .login-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 85vh;
+    padding: 1rem;
+  }
+
+  .login-card {
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .login-card:hover {
+    transform: translateY(-4px);
+  }
+
+  /* 🧭 Logo + Title */
+  .login-icon {
+    font-size: 2.5rem;
+    color: #fe424d;
+    margin-bottom: 1rem;
+  }
+
+  .login-title {
+    font-weight: 700;
+    color: #222;
+    font-size: 1.6rem;
+  }
+
+  .login-subtitle {
+    color: #777;
+    font-size: 0.95rem;
+    margin-bottom: 2rem;
+  }
+
+  /* 📝 Input Fields */
+  .form-control {
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    padding: 0.8rem;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+  }
+
+  .form-control:focus {
+    border-color: #fe424d;
+    box-shadow: 0 0 8px rgba(254, 66, 77, 0.2);
+  }
+
+  /* 🔘 Login Button */
+  .btn-login {
+    background-color: #fe424d;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    width: 100%;
+    padding: 0.75rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    transition: 0.3s ease;
+  }
+
+  .btn-login:hover {
+    background-color: #e83c48;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(254, 66, 77, 0.3);
+  }
+
+  /* 📱 Footer Links */
+  .login-footer {
+    margin-top: 1rem;
+    color: #555;
+    font-size: 0.9rem;
+  }
+
+  .login-footer a {
+    color: #fe424d;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .login-footer a:hover {
+    text-decoration: underline;
+  }
+
+  /* 📱 Responsive Adjustments */
+  @media (max-width: 576px) {
+    .login-card {
+      padding: 2rem 1.5rem;
+    }
+    .login-title {
+      font-size: 1.4rem;
+    }
+  }
+</style>
+
+<div class="login-wrapper">
+  <div class="login-card">
+    <i class="fa-solid fa-compass login-icon"></i>
+    <h2 class="login-title">Welcome to Wanderlust</h2>
+    <p class="login-subtitle">Login to explore beautiful destinations</p>
+
+    <form action="/login" method="POST" class="needs-validation" novalidate>
+      <div class="mb-3 text-start">
+        <label for="username" class="form-label">Username</label>
+        <input
+          type="text"
+          name="username"
+          id="username"
+          class="form-control"
+          placeholder="Enter your username"
+          required
+        />
+      </div>
+
+      <div class="mb-3 text-start">
+        <label for="password" class="form-label">Password</label>
+        <input
+          type="password"
+          name="password"
+          id="password"
+          class="form-control"
+          placeholder="Enter your password"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-login">Login</button>
+    </form>
+
+    <div class="login-footer">
+      Don’t have an account?
+      <a href="/signup">Sign up</a>
+    </div>
+  </div>
+</div>
